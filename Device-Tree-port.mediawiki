@@ -1,4 +1,10 @@
+Implemented:
+*irq handler
+*uart0 (pl011)
+*watchdog
+
 TODO:
+*clkdev (when it gains dt support)
 *gpio
 *gpio irq
 *ok-led (needs gpio)
@@ -8,7 +14,7 @@ TODO:
 *power
 *usb (needs dma, power)
 *ethernet mac address
-*mmc/emmc (aka sdhci)
+*mmc/emmc (aka sdhci, needs dma, power)
 *pinmux (needed by everything that uses a configurable pin)
 *spi
 *spi irq
