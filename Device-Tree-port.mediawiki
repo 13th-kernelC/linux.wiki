@@ -19,7 +19,7 @@
 *dma
 *power (including clk support?)
 *usb (needs dma, power, hack in the current dwc_otg code until a proper driver is merged)
-*ethernet mac address
+*ethernet mac address (tricky, some way to absolutely state that the usb device is the board's might help)
 *mmc/emmc (aka sdhci, needs dma, power)
 *pinmux (needed by everything that uses a configurable pin)
 *spi
