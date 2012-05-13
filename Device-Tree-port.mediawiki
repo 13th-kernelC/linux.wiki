@@ -2,10 +2,10 @@
 *irq handler
 *uart0 (pl011)
 *watchdog
-*common_clk
 https://github.com/lp0/linux/commits/rpi02-plat
 
 ==TODO==
+*common_clk
 *serial/boardrev (add dt support)
 *clk/clkdev (when it gains dt support)
 *gpio
