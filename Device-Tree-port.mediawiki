@@ -17,7 +17,7 @@
 *vcio
 *fb (needs vcio)
 *dma
-*power
+*power (including clk support?)
 *usb (needs dma, power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address
 *mmc/emmc (aka sdhci, needs dma, power)
