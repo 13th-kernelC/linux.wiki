@@ -5,7 +5,7 @@
 *sp804 (to detect and disable it)
 *uart0 (pl011)
 *watchdog
-*common_clk
+*clk/clkdev (not dt)
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
