@@ -2,13 +2,13 @@
 *irq handler
 *uart0 (pl011)
 *watchdog
-
+*common_clk
+===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 
 ==TODO==
-*common_clk
 *serial/boardrev (add dt support)
 *clk/clkdev (when it gains dt support)
 *gpio
