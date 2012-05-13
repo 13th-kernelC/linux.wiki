@@ -1,10 +1,10 @@
-Implemented:
+==Implemented==
 *irq handler
 *uart0 (pl011)
 *watchdog
-https://github.com/bootc/linux/commits/rpi02-plat
+https://github.com/lp0/linux/commits/rpi02-plat
 
-TODO:
+==TODO==
 *remove clock.c/clock.h?
 *clkdev (when it gains dt support)
 *gpio
