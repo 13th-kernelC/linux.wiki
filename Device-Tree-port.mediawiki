@@ -10,6 +10,8 @@
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
+===Current===
+* [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-next] (working on bcm-mbox)
 
 ==TODO==
 *kexec (preferably before my SD card slots break)
@@ -18,10 +20,10 @@
 *gpio
 *gpio irq
 *ok-led (needs gpio)
-*vcio
+*vcio (aka bcm-mbox)
 *fb (needs vcio)
 *dma
-*power (including clk support?)
+*power (including clk support? needs vcio)
 *usb (needs dma, power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *mmc/emmc (aka sdhci, needs dma, power)
