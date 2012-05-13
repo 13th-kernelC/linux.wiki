@@ -36,4 +36,4 @@
 *audio
 *pwm
 *vc-mem
-*vchiq (aka vc04/vcos)
+*vchiq (aka vc04/vcos, needs vcio)
