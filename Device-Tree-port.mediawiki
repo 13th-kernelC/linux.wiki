@@ -2,6 +2,7 @@ Implemented:
 *irq handler
 *uart0 (pl011)
 *watchdog
+https://github.com/bootc/linux/commits/rpi02-plat
 
 TODO:
 *remove clock.c/clock.h?
@@ -18,6 +19,7 @@ TODO:
 *mmc/emmc (aka sdhci, needs dma, power)
 *pinmux (needed by everything that uses a configurable pin)
 *spi
+**https://github.com/bootc/linux/commits/rpi-spi
 *spi irq
 *spi dma
 *i2c
