@@ -4,6 +4,7 @@ Implemented:
 *watchdog
 
 TODO:
+*remove clock.c/clock.h?
 *clkdev (when it gains dt support)
 *gpio
 *gpio irq
@@ -12,7 +13,7 @@ TODO:
 *fb (needs vcio)
 *dma
 *power
-*usb (needs dma, power)
+*usb (needs dma, power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address
 *mmc/emmc (aka sdhci, needs dma, power)
 *pinmux (needed by everything that uses a configurable pin)
