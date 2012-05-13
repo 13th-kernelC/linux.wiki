@@ -20,7 +20,7 @@ https://github.com/lp0/linux/commits/rpi02-plat
 *mmc/emmc (aka sdhci, needs dma, power)
 *pinmux (needed by everything that uses a configurable pin)
 *spi
-**https://github.com/bootc/linux/commits/rpi-spi
+** https://github.com/bootc/linux/commits/rpi-spi
 *spi irq
 *spi dma
 *i2c
