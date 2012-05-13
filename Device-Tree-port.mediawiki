@@ -9,6 +9,7 @@
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 
 ==TODO==
+*kexec (preferably before my SD card slots break)
 *serial/boardrev (add dt support)
 *clk/clkdev (when it gains dt support)
 *gpio
