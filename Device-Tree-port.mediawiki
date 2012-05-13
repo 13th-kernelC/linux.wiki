@@ -1,5 +1,7 @@
 ==Implemented==
 *irq handler
+*mmio clocksource
+*mmio clockevent (system timer)
 *uart0 (pl011)
 *watchdog
 *common_clk
