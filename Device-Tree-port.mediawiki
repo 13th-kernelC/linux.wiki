@@ -2,6 +2,7 @@
 *irq handler
 *mmio clocksource
 *mmio clockevent (system timer)
+*sp804 (to detect and disable it)
 *uart0 (pl011)
 *watchdog
 *common_clk
