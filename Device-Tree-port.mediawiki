@@ -2,11 +2,12 @@
 *irq handler
 *uart0 (pl011)
 *watchdog
+*common_clk
 https://github.com/lp0/linux/commits/rpi02-plat
 
 ==TODO==
-*remove clock.c/clock.h?
-*clkdev (when it gains dt support)
+*serial/boardrev (add dt support)
+*clk/clkdev (when it gains dt support)
 *gpio
 *gpio irq
 *ok-led (needs gpio)
