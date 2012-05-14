@@ -7,12 +7,13 @@
 *watchdog
 *clk/clkdev (not dt)
 *bcm-mbox (aka vcio)
+*fb
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (working on fb)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (?)
 
 ==TODO==
 *kexec (preferably before my SD card slots break)
@@ -21,7 +22,6 @@
 *gpio
 *gpio irq
 *ok-led (needs gpio)
-*fb
 *dma
 *power (including clk support?)
 *usb (needs dma, power, hack in the current dwc_otg code until a proper driver is merged)
