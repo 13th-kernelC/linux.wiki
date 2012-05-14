@@ -18,7 +18,8 @@
 
 ==TODO==
 *kexec (preferably before my SD card slots break)
-*system_serial/system_rev (add dt support)
+*system_serial_low/system_rev (add dt support)
+*fb parameters (add dt support)
 *clk/clkdev (when it gains dt support)
 *gpio
 *gpio irq
