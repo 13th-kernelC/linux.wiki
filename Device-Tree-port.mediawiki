@@ -23,8 +23,8 @@
 *gpio
 *gpio irq
 *ok-led (needs gpio)
-*dma
-*power (including clk support?)
+*dma irq (aka dmaman)
+*power (including clk support? uses bcm-mbox)
 *usb (needs power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *mmc/emmc (aka sdhci, needs dma, power)
