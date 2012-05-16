@@ -9,7 +9,7 @@
 *bcm-mbox (aka vcio)
 *fb
 *video logo
-*bcm-bell
+*bcm-bell (needed for vchiq)
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
