@@ -1,2 +1,2 @@
 Welcome to the linux wiki!
-* [[Device Tree port|Device Tree]]
+* [[Device Tree|Device Tree port]]
