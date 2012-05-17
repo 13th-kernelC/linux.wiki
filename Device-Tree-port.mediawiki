@@ -10,6 +10,7 @@
 *fb
 *video logo
 *bcm-bell
+*bcm-vc-power (currently both devices are always on)
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
@@ -26,10 +27,9 @@
 *gpio irq
 *ok-led (needs gpio)
 *dma irq (aka dmaman)
-*power (uses bcm-mbox)
-*usb (needs power, hack in the current dwc_otg code until a proper driver is merged)
+*usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
-*mmc/emmc (aka sdhci, needs dma, power)
+*mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
 *pinmux (needed by everything that uses a configurable pin)
 *spi
 ** [https://github.com/bootc/linux/commits/rpi-spi bootc/rpi-spi]
