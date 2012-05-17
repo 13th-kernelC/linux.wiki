@@ -10,6 +10,7 @@
 *fb
 *video logo
 *bcm-bell
+*system_serial/system_rev/mac_address
 *bcm-vc-power (currently both devices are always on)
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
@@ -19,9 +20,6 @@
 * [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (power)
 
 ==TODO==
-*kexec (preferably before my SD card slots break)
-*system_serial_low/system_rev (add dt support)
-*fb parameters (add dt support)
 *clk/clkdev (when it gains dt support)
 *gpio
 *gpio irq
