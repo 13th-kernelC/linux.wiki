@@ -24,11 +24,12 @@
 *gpio
 *gpio irq
 *ok-led (needs gpio)
-*dma irq (aka dmaman)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
+*dma irq (aka dmaman)
 *mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
 *pinmux (needed by everything that uses a configurable pin)
+*audio
 *spi
 ** [https://github.com/bootc/linux/commits/rpi-spi bootc/rpi-spi]
 *spi irq
@@ -36,9 +37,10 @@
 *i2c
 *i2c irq
 *i2c dma
-*audio
 *pwm
-*vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell)
+
+==Impractical==
+*vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell, requires a major rewrite without breaking the ABI)
 
 ==Unsuitable==
 *vc-mem (this will need to use sysfs not /proc)
