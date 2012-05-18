@@ -17,11 +17,11 @@
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (gpio)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (pinctrl/pinmux)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
-*gpio
+*gpio (needs pinctrl/pinmux)
 *gpio irq
 *ok-led (needs gpio)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
