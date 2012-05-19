@@ -22,7 +22,6 @@
 ==TODO==
 *clk/clkdev (when it gains dt support)
 *gpio (needs pinctrl/pinmux)
-*gpio irq
 *ok-led (needs gpio)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
@@ -38,9 +37,13 @@
 *i2c irq
 *i2c dma
 *pwm
+*csi
 
 ==Impractical==
 *vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell, requires a major rewrite without breaking the ABI)
+
+==Undocumented==
+*gpio irq
 
 ==Unsuitable==
 *vc-mem (this will need to use sysfs not /proc)
