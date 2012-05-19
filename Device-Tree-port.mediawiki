@@ -4,6 +4,9 @@
 *implementing dma will allow the mmc changes to be less complex
 *once mmc is supported by dma then the device tree branch can be pushed upstream and mmc, usb, ethernet mac, audio, vchiq and vc-mem can be added on in a local branch for now so that everything is still working
 
+==Blocking==
+*[https://github.com/raspberrypi/linux/issues/24 Issue #24]
+
 ==Implemented==
 *irq handler
 *mmio clocksource
