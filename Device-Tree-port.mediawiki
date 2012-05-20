@@ -28,7 +28,7 @@
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (pinctrl/pinmux)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (pinctrl/pinmux/gpio)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
@@ -39,6 +39,7 @@
 *dma irq (aka dmaman)
 *mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
 *pinmux (needed by everything that uses a configurable pin)
+*pinconf (for pull high/low)
 *audio
 *spi
 ** [https://github.com/bootc/linux/commits/rpi-spi bootc/rpi-spi]
