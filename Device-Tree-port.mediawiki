@@ -8,6 +8,7 @@
 
 ==Blocking==
 *[https://github.com/raspberrypi/linux/issues/24 Issue #24]
+*The supplied usb driver has broken locking and writes beyond the areas it mallocs
 
 ==Implemented==
 *irq handler
@@ -30,6 +31,7 @@
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
+* [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi03-extra] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
 * [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
