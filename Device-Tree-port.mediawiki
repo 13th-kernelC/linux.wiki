@@ -23,24 +23,25 @@
 *bcm-bell
 *system_serial/system_rev/mac_address
 *bcm-vc-power (currently both devices are always on)
+*pinctrl
+*pinmux
+*gpio
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (pinctrl/pinmux/gpio)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (ok-led)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
-*gpio (needs pinctrl/pinmux)
 *ok-led (needs gpio)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *dma irq (aka dmaman)
 *mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
-*pinmux (needed by everything that uses a configurable pin)
-*pinconf (for pull high/low)
 *gpio irq (note: there appear to be 3 gpio banks using IRQs 17, 18 and 19 with IRQ 20 as "all banks" - only 2 banks are in use)
+*pinconf (for pull high/low)
 *audio
 *spi
 ** [https://github.com/bootc/linux/commits/rpi-spi bootc/rpi-spi]
