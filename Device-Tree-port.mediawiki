@@ -49,14 +49,12 @@
 *i2c irq
 *i2c dma
 *pwm
+*gpio irq (note: there appear to be 3 gpio banks using IRQs 17, 18 and 19 with IRQ 20 as "all banks" - only 2 banks are in use)
 *gpio clock (needs pinmux, the clk subsystem can be used to turn these on/off and configure them)
 *csi
 
 ==Impractical==
 *vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell, requires a major rewrite without breaking the ABI)
-
-==Undocumented==
-*gpio irq
 
 ==Unsuitable==
 *vc-mem (this will need to use sysfs not /proc)
