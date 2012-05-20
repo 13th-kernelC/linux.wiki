@@ -26,16 +26,16 @@
 *pinctrl
 *pinmux
 *gpio
+*ok-led
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (ok-led)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
-*ok-led (needs gpio)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *dma irq (aka dmaman)
