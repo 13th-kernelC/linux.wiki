@@ -34,7 +34,7 @@
 * [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi03-extra] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (gpio irq)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
