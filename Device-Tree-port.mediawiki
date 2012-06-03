@@ -29,14 +29,15 @@
 *gpio
 *ok-led
 *gpio irq
+*spi
 ===Branches===
-* [https://github.com/lp0/linux/commits/rpi01-mach lp0/rpi01-mach] (rebased continuously)
-* [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi02-plat] (rebased continuously)
-* [https://github.com/lp0/linux/commits/rpi02-plat lp0/rpi03-extra] (rebased continuously)
+* [https://github.com/lp0/linux/commits/rpi-split lp0/rpi-split] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
 * [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-usb] (dwc2xx_hcd)
+===Other===
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-usb] (my dwc2_hcd attempt)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-usb2] (APM dwc otg driver)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
@@ -46,8 +47,6 @@
 *mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
 *pinconf (for pull high/low)
 *audio
-*spi
-** [https://github.com/bootc/linux/commits/rpi-spi bootc/rpi-spi]
 *spi irq
 *spi dma
 *i2c
