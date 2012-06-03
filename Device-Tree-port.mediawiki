@@ -36,8 +36,8 @@
 ===Current===
 * [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
 ===Other===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-usb] (my dwc2_hcd attempt)
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-usb2] (APM dwc otg driver)
+* [https://github.com/lp0/linux/commits/rpi-usb lp0/rpi-usb] (my dwc2_hcd attempt)
+* [https://github.com/lp0/linux/commits/rpi-usb2 lp0/rpi-usb2] (APM dwc otg driver)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
