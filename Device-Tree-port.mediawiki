@@ -35,7 +35,7 @@
 * [https://github.com/lp0/linux/commits/rpi-split lp0/rpi-split] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (N/A)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (sdhci)
 ===Other===
 * [https://github.com/lp0/linux/commits/rpi-usb lp0/rpi-usb] (my dwc2_hcd attempt)
 * [https://github.com/lp0/linux/commits/rpi-usb2 lp0/rpi-usb2] (APM dwc otg driver)
