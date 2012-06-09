@@ -1,14 +1,13 @@
 ==Overview==
 *mmc doesn't work in 3.4 for some reason
-*dma is required for mmc
-*implementing dma will allow the mmc changes to be less complex
 *once mmc is supported by dma then the device tree branch can be pushed upstream and mmc, usb, ethernet mac, audio, vchiq and vc-mem can be added on in a local branch for now so that everything is still working
 ===Warning===
-*The bcm_dma_* exports are going to go away - the kernel already has a DMA API
+*The bcm_dma_* exports are gone - the kernel already has a DMA API
 
 ==Blocking==
 *[https://github.com/raspberrypi/linux/issues/24 Issue #24]
 *The supplied usb driver has broken locking and writes beyond the areas it mallocs
+*The usb chip itself isn't very good
 
 ==Implemented==
 *irq handler
@@ -30,11 +29,13 @@
 *ok-led
 *gpio irq
 *spi
+*i2c
+*dma
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi-split lp0/rpi-split] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (dma)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (N/A)
 ===Other===
 * [https://github.com/lp0/linux/commits/rpi-usb lp0/rpi-usb] (my dwc2_hcd attempt)
 * [https://github.com/lp0/linux/commits/rpi-usb2 lp0/rpi-usb2] (APM dwc otg driver)
@@ -43,14 +44,10 @@
 *clk/clkdev (when it gains dt support)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
-*dma irq (aka dmaman)
-*mmc/emmc (aka sdhci, needs dma, uses bcm-vc-power)
+*mmc/emmc (aka sdhci, uses dma, bcm-vc-power)
 *pinconf (for pull high/low)
 *audio
-*spi irq
 *spi dma
-*i2c
-*i2c irq
 *i2c dma
 *pwm
 *gpio clock (needs pinmux, the clk subsystem can be used to turn these on/off and configure them)
