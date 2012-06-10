@@ -31,20 +31,22 @@
 *spi
 *i2c
 *dma
+*sdhci pio mode
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi-split lp0/rpi-split] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (sdhci)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (sdhci dma mode, power regulator)
 ===Other===
 * [https://github.com/lp0/linux/commits/rpi-usb lp0/rpi-usb] (my dwc2_hcd attempt)
 * [https://github.com/lp0/linux/commits/rpi-usb2 lp0/rpi-usb2] (APM dwc otg driver)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
+*power regulator (for sdhci)
+*mmc/emmc (aka sdhci, uses dma, bcm-vc-power)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
-*mmc/emmc (aka sdhci, uses dma, bcm-vc-power)
 *pinconf (for pull high/low)
 *audio
 *spi dma
