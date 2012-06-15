@@ -1,12 +1,11 @@
 ==Overview==
-*mmc doesn't work in 3.4 for some reason
-*once mmc is supported by dma then the device tree branch can be pushed upstream and mmc, usb, ethernet mac, audio, vchiq and vc-mem can be added on in a local branch for now so that everything is still working
+*the device tree branch can now be pushed upstream and usb, ethernet mac, audio, vchiq and vc-mem can be added on in a local branch for now so that everything is still working
 ===Warning===
 *The bcm_dma_* exports are gone - the kernel already has a DMA API
 
 ==Blocking==
 *[https://github.com/raspberrypi/linux/issues/24 Issue #24]
-*The supplied usb driver has broken locking and writes beyond the areas it mallocs
+*The supplied usb driver has broken locking
 *The usb chip itself isn't very good
 
 ==Implemented==
@@ -31,19 +30,19 @@
 *spi
 *i2c
 *dma
-*sdhci pio mode
+*sdhci pio
+*sdhci dma
 ===Branches===
 * [https://github.com/lp0/linux/commits/rpi-split lp0/rpi-split] (rebased continuously)
 * [https://github.com/lp0/linux/commits/rpi-linear lp0/rpi-linear]
 ===Current===
-* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (sdhci dma mode)
+* [https://github.com/lp0/linux/commits/rpi-next lp0/rpi-next] (none)
 ===Other===
 * [https://github.com/lp0/linux/commits/rpi-usb lp0/rpi-usb] (my dwc2_hcd attempt)
 * [https://github.com/lp0/linux/commits/rpi-usb2 lp0/rpi-usb2] (APM dwc otg driver)
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
-*mmc/emmc (aka sdhci, uses dma, bcm-vc-power)
 *usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
 *ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *pinconf (for pull high/low)
@@ -52,10 +51,10 @@
 *i2c dma
 *pwm
 *gpio clock (needs pinmux, the clk subsystem can be used to turn these on/off and configure them)
-*csi
 
 ==Impractical==
 *vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell, requires a major rewrite without breaking the ABI)
+*csi (hidden) :(
 
 ==Unsuitable==
 *vc-mem (this will need to use sysfs not /proc)
