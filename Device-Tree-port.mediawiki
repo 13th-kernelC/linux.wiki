@@ -49,6 +49,7 @@
 *audio
 *spi dma
 *i2c dma
+*pcm/i2s
 *pwm
 *gpio clock (needs pinmux, the clk subsystem can be used to turn these on/off and configure them)
 
