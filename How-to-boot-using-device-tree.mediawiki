@@ -15,6 +15,8 @@
 
 === Configuration ===
  Device Drivers
+ |- Misc devices
+ |  `- Broadcom VideoCore Mailbox Support
  |- Character devices
  |  `- Serial drivers
  |     `- ARM AMBA PL011 serial port support
@@ -24,6 +26,9 @@
  |     `- BCM2708 BSC
  |- SPI support
  |  `- BCM2708 SPI controller driver (SPI0)
+ |- Pin controllers
+ |  |- Support pin multiplexing controllers
+ |  `- Broadcom BCM2708 GPIO pin controller driver
  |- GPIO Support
  |  `- Broadcom VideoCore Doorbell Support
  |- Watchdog Timer Support
