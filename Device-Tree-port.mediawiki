@@ -1,6 +1,6 @@
 ==Overview==
 *The device tree branch can now be pushed upstream and usb, ethernet mac, audio, vchiq and vc-mem can be added on in a local branch for now so that everything is still working
-*[[HOWTO Boot using Device Tree]]
+*[[How to Boot using Device Tree]]
 
 ===Warning===
 *The bcm_dma_* exports are gone - the kernel already has a DMA API
