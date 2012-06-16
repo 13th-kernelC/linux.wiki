@@ -23,7 +23,7 @@
  fdtput arch/arm/boot/bcm2835-rpi-b.dtb /display broadcom,height 1200
  fdtput arch/arm/boot/bcm2835-rpi-b.dtb /display broadcom,depth 16
  fdtput -t x arch/arm/boot/bcm2835-rpi-b.dtb /axi/dma broadcom,channels 783c
-* If you want to use 192MB instead of the default 128MB:
+** If you want to use 192MB instead of the default 128MB:
  (echo -ne "\x00\x00\x00\x00\x0c\x00\x00\x00"; echo -e "\x00\x00\x00\x00\x04\x00\x00\x00") \
  | dd conv=notrunc bs=8 count=2 seek=5 of=arch/arm/boot/bcm2835-rpi-b.dtb
 * Copy <code>arch/arm/boot/bcm2835-rpi-b.dtb</code> to <code>bcm2835.dtb</code>
