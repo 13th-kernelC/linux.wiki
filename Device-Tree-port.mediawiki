@@ -7,7 +7,7 @@
 
 ==Blocking==
 *[https://github.com/raspberrypi/linux/issues/24 Issue #24]
-*The supplied usb driver has broken locking
+*The supplied usb driver has broken locking and writes beyond the areas it mallocs
 *The usb chip itself isn't very good
 
 ==Implemented==
