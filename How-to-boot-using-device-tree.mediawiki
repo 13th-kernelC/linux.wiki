@@ -15,32 +15,32 @@
 
 === Configuration ===
  Device Drivers
-  Character devices
-   Serial drivers
-    ARM AMBA PL011 serial port support
-     Support for console on AMBA serial port
-  I2C support
-   I2C Hardware Bus support
-    BCM2708 BSC
-  SPI support
-   BCM2708 SPI controller driver (SPI0)
-  GPIO Support
-   Broadcom VideoCore Doorbell Support
-  Watchdog Timer Support
-   BCM2708 Watchdog
-  Voltage and Current Regulator Support
-   Broadcom VideoCore regulator
-  Graphics support
-   Support for frame buffer devices
-    BCM2708 framebuffer support
-   Bootup logo
-    224-color Raspberry Pi logo
-  DMA Engine support
-   BCM2708 DMA support
-  MMC/SD/SDIO card support
-   SDHCI platform and OF driver helper
-    Broadcom BCM2708 SDHCI support
-     DMA support on BCM2708 SDHCI
+ |- Character devices
+ |  `- Serial drivers
+ |     `- ARM AMBA PL011 serial port support
+ |        `- Support for console on AMBA serial port
+ |- I2C support
+ |  `- I2C Hardware Bus support
+ |     `- BCM2708 BSC
+ |- SPI support
+ |  `- BCM2708 SPI controller driver (SPI0)
+ |- GPIO Support
+ |  `- Broadcom VideoCore Doorbell Support
+ |- Watchdog Timer Support
+ |  `- BCM2708 Watchdog
+ |- Voltage and Current Regulator Support
+ |  `- Broadcom VideoCore regulator
+ |- Graphics support
+ |  |- Support for frame buffer devices
+ |  |  `- BCM2708 framebuffer support
+ |  `- Bootup logo
+ |     `- 224-color Raspberry Pi logo
+ |- DMA Engine support
+ |  `- BCM2708 DMA support
+ |- MMC/SD/SDIO card support
+ |  `- SDHCI platform and OF driver helper
+ `- Broadcom BCM2708 SDHCI support
+    `- DMA support on BCM2708 SDHCI
 
 == Device Tree ==
 * Until [https://github.com/raspberrypi/linux/issues/24 Issue #24] is completed you need to manually configure the device tree file
