@@ -44,6 +44,10 @@
  |  `- BCM2708 DMA support
  |- MMC/SD/SDIO card support
  |  `- SDHCI platform and OF driver helper
+ |- LED Support
+ |  |- LED Class Support
+ |  `- LED Trigger support
+ |     `- LED Default ON Trigger
  `- Broadcom BCM2708 SDHCI support
     `- DMA support on BCM2708 SDHCI
 
