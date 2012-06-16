@@ -21,6 +21,10 @@
  |  `- Serial drivers
  |     `- ARM AMBA PL011 serial port support
  |        `- Support for console on AMBA serial port
+ |- Network device support
+ |  `- USB Network Adapters
+ |     `- Multi-purpose USB Networking Framework
+ |        `- SMSC LAN95XX based USB 2.0 10/100 ethernet devices
  |- I2C support
  |  `- I2C Hardware Bus support
  |     `- BCM2708 BSC
