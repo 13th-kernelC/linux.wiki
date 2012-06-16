@@ -45,15 +45,15 @@
 
 ==TODO==
 *clk/clkdev (when it gains dt support)
-*usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
-*ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *pinconf (for pull high/low)
-*audio
 *spi dma
 *i2c dma
+*usb (uses bcm-vc-power, hack in the current dwc_otg code until a proper driver is merged)
+*ethernet mac address (tricky, some way to absolutely identify that the usb device is the board's and not from somewhere else on the bus might help)
 *pcm/i2s
 *pwm
-*gpio clock (needs pinmux, the clk subsystem can be used to turn these on/off and configure them)
+*gpio clock (the clk subsystem can be used to turn these on/off and configure them)
+*audio (requires vchiq)
 
 ==Impractical==
 *vchiq (aka vc04/vcos, uses bcm-mbox, bcm-bell, requires a major rewrite without breaking the ABI)
