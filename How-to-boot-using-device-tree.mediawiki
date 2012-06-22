@@ -47,7 +47,10 @@
  |- DMA Engine support
  |  `- BCM2708 DMA support
  |- MMC/SD/SDIO card support
+ |  |- Secure Digital Host Controller Interface support
  |  `- SDHCI platform and OF driver helper
+ |     `- Broadcom BCM2708 SDHCI support
+ |        `- DMA support on BCM2708 SDHCI (NEW)
  |- LED Support
  |  |- LED Class Support
  |  `- LED Trigger support
