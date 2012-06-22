@@ -55,8 +55,6 @@
  |  |- LED Class Support
  |  `- LED Trigger support
  |     `- LED Default ON Trigger
- `- Broadcom BCM2708 SDHCI support
-    `- DMA support on BCM2708 SDHCI
 
 == Device Tree ==
 * Until [https://github.com/raspberrypi/linux/issues/24 Issue #24] is completed you need to manually configure the device tree file
