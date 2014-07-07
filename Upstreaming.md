@@ -15,6 +15,10 @@ When patterns emerge, maybe we should start grouping the drivers.
 ### VideoCore bootloader
 Work is ongoing to get the bootloader to boot the vanilla kernel.
 
+Several features that would make life easier regarding runtime editing of the DTB are not yet implemented. Currently, VC4 bootloader cannot:
+- Add nodes to the DTB
+- Remove nodes from the DTB
+- Resize the DTB in-place (requires that padding is used in the devicetree.dtb file).
 
 ## Drivers in mach-bcm2708 directory
 
@@ -42,16 +46,21 @@ BCM2708: [bcm2708_dma](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch
 BCM2835: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)
 
 How does bcm2708_dma relate to bcm2708-dmaengine?
-
+- bcm2708_dma is an allocate-release driver to prevent trampling on Videocore channels. Becomes obsolete if the dma channels are passed in via the devicetree and parsed by bcm2835-dmaengine - a "status" property would mark which channels are reserved for VC4 use.
 
 ### bcm2708_power
 Role: Power driver  
 BCM2708: [bcm2708_power](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/power.c)  
-BCM2835:  
+BCM2835:  NYI
+
+Chip power and clocking are currently under the exclusive control of Videocore. There is no documentation released for the power/clock domain management engines. 
+
+This driver provides a mailbox interface to power up/down the domains that notionally belong to the ARM, however currently this is not used by any of the peripheral drivers.
 
 ### vc-mem
 Role:  
 BCM2708: [vc-mem](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vc_mem.c)  
+- Userspace helper to get videocore mem addresses. What uses this?
 
 
 ### bcm2708_vcio
@@ -60,7 +69,6 @@ BCM2708: [bcm2708_vcio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arc
 BCM2835:  
 WIP: [bcm2835-mbox](https://github.com/hackerspace/rpi-linux/commit/100392fca55d7e4256de592e3beb88f7549416c4)  
 This is waiting for the Mailbox API to be settled: [[PATCHv7 0/5] Common Mailbox Framework](https://www.mail-archive.com/devicetree@vger.kernel.org/msg30490.html)
-
 
 ## Driver list
 
@@ -91,6 +99,7 @@ Both drivers are the work of Florian Meier and are probably similar.
 This driver only supports cyclic DMA transfers, which is mainly for sound cards?  
 It seems slave_sg support is needed for MMC/FBDEV etc. (notro)
 
+Alternative dmaengine driver: https://github.com/lp0/linux/blob/986c15594ae813839189a3cf9fde9da2511ca1c3/drivers/dma/bcm2708_dma.c
 
 ### sdhci-bcm2708
 Role: MMC driver  
@@ -100,6 +109,8 @@ BCM2835: [sdhci-bcm2835](http://lxr.free-electrons.com/source/drivers/mmc/host/s
 My brief [testing](https://github.com/notro/rpi-build/wiki/kernel.org#disk-performance-test) of sdhci-bcm2835, gave write speeds around 700 kB/s. (notro)
 
 sdhci-bcm2708 uses DMA.
+
+Upstream sdhci-bcm2835 is limited to PIO mode. There is no inherent support for using "platform DMA" to perform block transfers. To implement DMA mode in the upstream version, a mmc-layer driver needs to be created (several other platforms have this and use DMA in a similar fashion) mmc-bcm2835 work underway. Depends on slave_sg support in bcm2835-dmaengine.
 
 
 ### bcm2708_gpio
@@ -117,4 +128,5 @@ Role: Framebuffer driver
 BCM2708: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/video/fbdev/bcm2708_fb.c)  
 BCM2835:  
 
-bcm2708_fb uses DMA.
+bcm2708_fb uses DMA. 
+To implement on mach-bcm2835, slave_sg support (also possibly DMA memcpy) required in bcm2835-dmaengine.
