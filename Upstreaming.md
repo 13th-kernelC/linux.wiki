@@ -20,8 +20,8 @@ Work is ongoing to get the bootloader to boot the vanilla kernel.
 
 ### armctrl
 Role: Interrupt driver  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/armctrl.c  
-Upstream driver: [irq-bcm2835](http://lxr.free-electrons.com/source/drivers/irqchip/irq-bcm2835.c)  
+BCM2708: [armctrl](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/armctrl.c)  
+BCM2835: [irq-bcm2835](http://lxr.free-electrons.com/source/drivers/irqchip/irq-bcm2835.c)  
 
 irq-bcm2835 lacks FIQ support ([PM33](https://github.com/raspberrypi/linux/issues/627#issuecomment-48159980)).
 
@@ -30,35 +30,34 @@ My attempts to use irq-bcm2835 with BCM2708 has failed (notro)
 
 ### clock
 Role: BCM2708 clock implementation  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/clock.c  
-Upstream driver: [clk-bcm2835.c](http://lxr.free-electrons.com/source/drivers/clk/clk-bcm2835.c)
+BCM2708: [clock](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/clock.c)  
+BCM2835: [clk-bcm2835.c](http://lxr.free-electrons.com/source/drivers/clk/clk-bcm2835.c)
 
 Move BCM2708 to the Common Clock Framework: [PR #630](https://github.com/raspberrypi/linux/pull/630)  
 
 
 ### bcm2708_dma
 Role: DMA driver  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/dma.c  
-Upstream driver: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)
+BCM2708: [bcm2708_dma](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/dma.c)  
+BCM2835: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)
 
 How does bcm2708_dma relate to bcm2708-dmaengine?
 
 
 ### bcm2708_power
 Role: Power driver  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/power.c  
-Upstream driver: 
-
+BCM2708: [bcm2708_power](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/power.c)  
+BCM2835:  
 
 ### vc-mem
 Role:  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vc_mem.c
+BCM2708: [vc-mem](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vc_mem.c)  
 
 
 ### bcm2708_vcio
 Role: Mailbox driver  
-Source: https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vcio.c  
-Upstream:  
+BCM2708: [bcm2708_vcio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vcio.c)  
+BCM2835:  
 WIP: [bcm2835-mbox](https://github.com/hackerspace/rpi-linux/commit/100392fca55d7e4256de592e3beb88f7549416c4)  
 This is waiting for the Mailbox API to be settled: [[PATCHv7 0/5] Common Mailbox Framework](https://www.mail-archive.com/devicetree@vger.kernel.org/msg30490.html)
 
@@ -67,8 +66,8 @@ This is waiting for the Mailbox API to be settled: [[PATCHv7 0/5] Common Mailbox
 
 ### spi-bcm2708
 Role: SPI master driver  
-Source: [spi-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/spi/spi-bcm2708.c)  
-Upstream: [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c)  
+BCM2708: [spi-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/spi/spi-bcm2708.c)  
+BCM2835: [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c)  
 
 Adding DT support to spi-bcm2708 is trivial.
 
@@ -77,16 +76,16 @@ spi-bcm2708 has 9-bit support implemented with the LoSSI mode. spi-bcm2835 doesn
 
 ### i2c-bcm2708
 Role: I2C bus driver  
-Source: [i2c-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/i2c/busses/i2c-bcm2708.c)  
-Upstream: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/i2c-bcm2835.c)  
+BCM2708: [i2c-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/i2c/busses/i2c-bcm2708.c)  
+BCM2835: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/i2c-bcm2835.c)  
 
 Adding DT support to i2c-bcm2708 is trivial.
 
 
 ### bcm2708-dmaengine
 Role: [DMA Engine](https://www.kernel.org/doc/Documentation/dmaengine.txt)  
-Source: [bcm2708-dmaengine](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/dma/bcm2708-dmaengine.c)  
-Upstream: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)  
+BCM2708: [bcm2708-dmaengine](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/dma/bcm2708-dmaengine.c)  
+BCM2835: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)  
 Both drivers are the work of Florian Meier and are probably similar.
 
 This driver only supports cyclic DMA transfers, which is mainly for sound cards?  
@@ -95,8 +94,8 @@ It seems slave_sg support is needed for MMC/FBDEV etc. (notro)
 
 ### sdhci-bcm2708
 Role: MMC driver  
-Source: [sdhci-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/mmc/host/sdhci-bcm2708.c)  
-Upstream: [sdhci-bcm2835](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-bcm2835.c)  
+BCM2708: [sdhci-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/mmc/host/sdhci-bcm2708.c)  
+BCM2835: [sdhci-bcm2835](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-bcm2835.c)  
 
 My brief [testing](https://github.com/notro/rpi-build/wiki/kernel.org#disk-performance-test) of sdhci-bcm2835, gave write speeds around 700 kB/s. (notro)
 
@@ -105,8 +104,8 @@ sdhci-bcm2708 uses DMA.
 
 ### bcm2708_gpio
 Role: GPIO driver  
-Source: [bcm2708_gpio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/bcm2708_gpio.c)  
-Upstream: [pinctrl-bcm2835](http://lxr.free-electrons.com/source/drivers/pinctrl/pinctrl-bcm2835.c)  
+BCM2708: [bcm2708_gpio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/bcm2708_gpio.c)  
+BCM2835: [pinctrl-bcm2835](http://lxr.free-electrons.com/source/drivers/pinctrl/pinctrl-bcm2835.c)  
 
 pinctrl-bcm2835 is also an interrupt controller driver for GPIO.
 
@@ -115,7 +114,7 @@ It's not possible to use this driver with BCM2708, because GPIO interrupts are h
 
 ### bcm2708_fb
 Role: Framebuffer driver  
-Source: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/video/fbdev/bcm2708_fb.c)  
-Upstream:  
+BCM2708: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/video/fbdev/bcm2708_fb.c)  
+BCM2835:  
 
 bcm2708_fb uses DMA.
