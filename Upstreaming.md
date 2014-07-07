@@ -1,6 +1,6 @@
 This document details the effort to move to ARCH_BCM2835 and get drivers upstream.
 
-## ARCH_BCM2835
+**ARCH_BCM2835**  
 Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
 Maintainer: Stephen Warren
 
@@ -12,11 +12,11 @@ If you have knowledge in this area, please contribute. Consider using ~~striketh
 
 When patterns emerge, maybe we should start grouping the drivers.
 
-## VideoCore bootloader
+### VideoCore bootloader
 Work is ongoing to get the bootloader to boot the vanilla kernel.
 
 
-## mach-bcm2708 drivers
+## Drivers in mach-bcm2708 directory
 
 ### armctrl
 Role: Interrupt driver  
