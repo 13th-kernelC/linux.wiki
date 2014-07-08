@@ -130,3 +130,19 @@ BCM2835:
 
 bcm2708_fb uses DMA. 
 To implement on mach-bcm2835, slave_sg support (also possibly DMA memcpy) required in bcm2835-dmaengine.
+
+### bcm2708_wdog  
+Role: Watchdog driver  
+BCM2708: [bcm2708_wdog](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/watchdog/bcm2708_wdog.c
+)  
+BCM2835: [bcm2835_wdt](http://lxr.free-electrons.com/source/drivers/watchdog/bcm2835_wdt.c)
+
+Adding DT support is trivial.
+
+
+### bcm2708-rng  
+Role: Random Number Generator driver  
+BCM2708: [bcm2708-rng](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/char/hw_random/bcm2708-rng.c)  
+BCM2835: [bcm2835-rng](http://lxr.free-electrons.com/source/drivers/char/hw_random/bcm2835-rng.c)
+
+Adding DT support is trivial.
