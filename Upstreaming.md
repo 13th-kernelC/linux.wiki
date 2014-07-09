@@ -150,6 +150,8 @@ Adding DT support is trivial.
 
 ## Other devices in bcm2708.c
 
+Source: [arch/arm/mach-bcm2708/bcm2708.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/bcm2708.c)
+
 ### 1-wire
 
 Driver: [w1-gpio](http://lxr.free-electrons.com/source/drivers/w1/masters/w1-gpio.c)  
