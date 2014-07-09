@@ -146,3 +146,13 @@ BCM2708: [bcm2708-rng](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/driv
 BCM2835: [bcm2835-rng](http://lxr.free-electrons.com/source/drivers/char/hw_random/bcm2835-rng.c)
 
 Adding DT support is trivial.
+
+
+## Other devices in bcm2708.c
+
+### 1-wire
+
+Driver: [w1-gpio](http://lxr.free-electrons.com/source/drivers/w1/masters/w1-gpio.c)  
+Device Tree: yes
+
+Using bcmrpi_defconfig, a w1_device is added on GPIO4 with no pullup enable pin.
