@@ -155,6 +155,6 @@ Source: [arch/arm/mach-bcm2708/bcm2708.c](https://github.com/raspberrypi/linux/b
 ### 1-wire
 
 Driver: [w1-gpio](http://lxr.free-electrons.com/source/drivers/w1/masters/w1-gpio.c)  
-Device Tree: yes
+Device Tree: yes ([bindings](https://www.kernel.org/doc/Documentation/devicetree/bindings/w1/w1-gpio.txt))  
 
 Using bcmrpi_defconfig, a w1_device is added on GPIO4 with no pullup enable pin.
