@@ -158,3 +158,9 @@ Driver: [w1-gpio](http://lxr.free-electrons.com/source/drivers/w1/masters/w1-gpi
 Device Tree: yes ([bindings](https://www.kernel.org/doc/Documentation/devicetree/bindings/w1/w1-gpio.txt))  
 
 Using bcmrpi_defconfig, a w1_device is added on GPIO4 with no pullup enable pin.
+
+Module parameters:
+```
+module_param(w1_gpio_pin, uint, 0644);
+module_param(w1_gpio_pullup, uint, 0644);
+```
