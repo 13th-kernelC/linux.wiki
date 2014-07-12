@@ -273,6 +273,8 @@ $ cat /proc/cpuinfo
 Revision        : 000e
 Serial          : 000000004939788f
 ```
+* [How to get revision and serial numbers with device tree?](http://lists.infradead.org/pipermail/linux-arm-kernel/2012-September/122996.html)  
+* [Issue #24](https://github.com/raspberrypi/linux/issues/24)
 
 
 ### reboot_part
