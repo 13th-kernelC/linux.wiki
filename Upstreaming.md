@@ -164,3 +164,58 @@ Module parameters:
 module_param(w1_gpio_pin, uint, 0644);
 module_param(w1_gpio_pullup, uint, 0644);
 ```
+
+
+### UART0
+Role: Serial console  
+Device: dev:f1  
+Device Tree: yes (see [bcm2835.dtsi](http://lxr.free-electrons.com/source/arch/arm/boot/dts/bcm2835.dtsi))  
+
+Module parameter:
+```
+module_param(uart_clock, uint, 0644);
+```
+
+
+### UART1
+Device: serial8250  
+Driver: [8250](http://lxr.free-electrons.com/source/drivers/tty/serial/8250/8250_core.c)  
+
+bcmrpi_defconfig doesn't include CONFIG_SERIAL_8250
+
+
+### leds
+Driver: [leds-gpio](http://lxr.free-electrons.com/source/drivers/leds/leds-gpio.c)  
+Device Tree: yes (see [bcm2835-rpi-b.dts](http://lxr.free-electrons.com/source/arch/arm/boot/dts/bcm2835-rpi-b.dts))  
+
+ACT led  
+Trigger: mmc0
+
+Module parameters:
+```
+module_param(disk_led_gpio, uint, 0644);
+module_param(disk_led_active_low, uint, 0644);
+```
+
+### Revision & Serial
+
+Module parameters:
+```
+module_param(boardrev, uint, 0644);
+module_param(serial, uint, 0644);
+```
+
+```
+$ cat /proc/cpuinfo
+Revision        : 000e
+Serial          : 000000004939788f
+```
+
+
+### reboot_part
+Used on poweroff to tell the bootloader to halt.
+
+Module parameter:
+```
+module_param(reboot_part, uint, 0644);
+```
