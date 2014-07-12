@@ -148,6 +148,69 @@ BCM2835: [bcm2835-rng](http://lxr.free-electrons.com/source/drivers/char/hw_rand
 Adding DT support is trivial.
 
 
+### bcm2835_hwmon
+Role: Hardware Monitoring  
+BCM2708: [bcm2835_hwmon](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/hwmon/bcm2835-hwmon.c)
+
+Adding DT support is trivial.
+
+
+### bcm2835_thermal
+Role: Thermal Management  
+BCM2708: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/thermal/bcm2835-thermal.c)  
+BCM2835:  
+WIP: [bcm2835-thermal](https://github.com/hackerspace/rpi-linux/blob/lr-vchiq-new-mailbox/drivers/thermal/bcm2835-thermal.c)
+
+Adding DT support is trivial.
+
+
+### bcm2835_AUD[0-7]
+Role: Audio  
+BCM2708: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/arm/bcm2835.c)  
+
+Adding DT support is trivial.
+
+
+### bcm2708-i2s
+Role: Audio I2S module  
+BCM2708: [bcm2708-i2s](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/bcm2708-i2s.c)  
+BCM2835: [bcm2835-i2s](http://lxr.free-electrons.com/source/sound/soc/bcm/bcm2835-i2s.c)  
+
+
+### snd-hifiberry-dac
+Role: Audio  
+BCM2708: [hifiberry_dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/hifiberry_dac.c)  
+
+Also adds device: pcm5102a-codec
+
+
+### snd-hifiberry-digi
+Role: Audio
+BCM2708: [hifiberry_digi](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/hifiberry_digi.c)  
+
+Has this as well in bcm2708.c
+```
+I2C_BOARD_INFO("wm8804", 0x3b)
+```
+
+
+### snd-rpi-dac
+Role: Audio  
+BCM2708: [rpi-dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/rpi-dac.c)  
+
+Also adds device: pcm1794a-codec
+
+
+### snd-rpi-iqaudio-dac
+Role: Audio  
+BCM2708: [iqaudio-dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/iqaudio-dac.c)  
+
+Has this as well in bcm2708.c
+```
+I2C_BOARD_INFO("pcm5122", 0x4c)
+```
+
+
 ## Other devices in bcm2708.c
 
 Source: [arch/arm/mach-bcm2708/bcm2708.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/bcm2708.c)
