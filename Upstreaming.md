@@ -20,6 +20,10 @@ Several features that would make life easier regarding runtime editing of the DT
 - Remove nodes from the DTB
 - Resize the DTB in-place (requires that padding is used in the devicetree.dtb file).
 
+The Videocore bootloader now supports the GPIOMAN configuration interface. This is the initial setup of GPIO pins done on boot by VC prior to booting the ARM: necessary for compute module implementations.
+
+This is a devicetree-based videocore-only setup that is parsed independently of the elements that the ARM cares about. Details to be released in due course.
+
 ## Drivers in mach-bcm2708 directory
 
 ### armctrl
@@ -99,7 +103,9 @@ Both drivers are the work of Florian Meier and are probably similar.
 This driver only supports cyclic DMA transfers, which is mainly for sound cards?  
 It seems slave_sg support is needed for MMC/FBDEV etc. (notro)
 
-Alternative dmaengine driver: https://github.com/lp0/linux/blob/986c15594ae813839189a3cf9fde9da2511ca1c3/drivers/dma/bcm2708_dma.c
+~~Alternative dmaengine driver: https://github.com/lp0/linux/blob/986c15594ae813839189a3cf9fde9da2511ca1c3/drivers/dma/bcm2708_dma.c~~
+
+Internally, we have expanded the upstream dmaengine driver to include slave_sg support. To be submitted to the kernel mailing lists. (P33M)
 
 ### sdhci-bcm2708
 Role: MMC driver  
@@ -112,6 +118,7 @@ sdhci-bcm2708 uses DMA.
 
 Upstream sdhci-bcm2835 is limited to PIO mode. There is no inherent support for using "platform DMA" to perform block transfers. To implement DMA mode in the upstream version, a mmc-layer driver needs to be created (several other platforms have this and use DMA in a similar fashion) mmc-bcm2835 work underway. Depends on slave_sg support in bcm2835-dmaengine.
 
+- Internally we have implemented an mmc-bcm2835 driver. This seems to be the preferred method of implementing drivers for hardware that have varying (read: broken) implementations of the SD specification. The driver is working well with performance substantially superior to PIO mode, though it hasn't had the 2 years of testing that the bcm2708 driver has. To be submitted to the kernel mailing lists. (P33M)
 
 ### bcm2708_gpio
 Role: GPIO driver  
@@ -131,6 +138,8 @@ BCM2835:
 bcm2708_fb uses DMA. 
 To implement on mach-bcm2835, slave_sg support (also possibly DMA memcpy) required in bcm2835-dmaengine.
 
+- With the updates to bcm2835-dmaengine, bcm2835-fb has a dependency only on the mailbox interface. (P33M)
+
 ### bcm2708_wdog  
 Role: Watchdog driver  
 BCM2708: [bcm2708_wdog](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/watchdog/bcm2708_wdog.c
@@ -138,6 +147,8 @@ BCM2708: [bcm2708_wdog](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/dri
 BCM2835: [bcm2835_wdt](http://lxr.free-electrons.com/source/drivers/watchdog/bcm2835_wdt.c)
 
 Adding DT support is trivial.
+
+Preference is to use the upstream driver (P33M)
 
 
 ### bcm2708-rng  
@@ -147,6 +158,8 @@ BCM2835: [bcm2835-rng](http://lxr.free-electrons.com/source/drivers/char/hw_rand
 
 Adding DT support is trivial.
 
+Preference is to use the upstream driver (P33M)
+
 
 ### bcm2835_hwmon
 Role: Hardware Monitoring  
@@ -154,6 +167,7 @@ BCM2708: [bcm2835_hwmon](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/dr
 
 Adding DT support is trivial.
 
+Dependency on an upstreamed mailbox interface (P33M).
 
 ### bcm2835_thermal
 Role: Thermal Management  
@@ -163,12 +177,16 @@ WIP: [bcm2835-thermal](https://github.com/hackerspace/rpi-linux/blob/lr-vchiq-ne
 
 Adding DT support is trivial.
 
+Dependency on an upstreamed mailbox interface (P33M).
+
 
 ### bcm2835_AUD[0-7]
 Role: Audio  
 BCM2708: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/arm/bcm2835.c)  
 
 Adding DT support is trivial.
+
+Dependency on an upstreamed mailbox interface (and vchiq) (P33M).
 
 
 ### bcm2708-i2s
@@ -183,6 +201,7 @@ BCM2708: [hifiberry_dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/so
 
 Also adds device: pcm5102a-codec
 
+Not a device associated with the platform. Can be added to the DT if attached (P33M).
 
 ### snd-hifiberry-digi
 Role: Audio
@@ -192,7 +211,7 @@ Has this as well in bcm2708.c
 ```
 I2C_BOARD_INFO("wm8804", 0x3b)
 ```
-
+Not a device associated with the platform. Can be added to the DT if attached (P33M).
 
 ### snd-rpi-dac
 Role: Audio  
@@ -200,7 +219,7 @@ BCM2708: [rpi-dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/so
 
 Also adds device: pcm1794a-codec
 
-
+Not a device associated with the platform. Can be added to the DT if attached (P33M).
 ### snd-rpi-iqaudio-dac
 Role: Audio  
 BCM2708: [iqaudio-dac](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/soc/bcm/iqaudio-dac.c)  
