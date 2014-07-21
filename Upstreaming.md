@@ -70,7 +70,16 @@ Role: Mailbox driver
 BCM2708: [bcm2708_vcio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vcio.c)  
 BCM2835:  
 WIP: [bcm2835-mbox](https://github.com/hackerspace/rpi-linux/commit/100392fca55d7e4256de592e3beb88f7549416c4)  
-This is waiting for the Mailbox API to be settled: [[PATCHv7 0/5] Common Mailbox Framework](https://www.mail-archive.com/devicetree@vger.kernel.org/msg30490.html)
+This is waiting for the Mailbox API to be settled:
+* [[PATCHv8 0/2] Common Mailbox Framework](https://lkml.org/lkml/2014/7/11/174) (2014-07-11)  
+  ```
+  None of these comments are show-stoppers, overall I'm very happy with the
+  current state of the mailbox API and I think we should merge it  in the next
+  merge window.
+
+  	Arnd
+  ```
+* [[PATCHv7 0/5] Common Mailbox Framework](https://www.mail-archive.com/devicetree@vger.kernel.org/msg30490.html) (2014-06-12)
 
 ## Driver list
 
