@@ -33,15 +33,13 @@ BCM2835: [irq-bcm2835](http://lxr.free-electrons.com/source/drivers/irqchip/irq-
 
 irq-bcm2835 lacks FIQ support ([PM33](https://github.com/raspberrypi/linux/issues/627#issuecomment-48159980)).
 
-My attempts to use irq-bcm2835 with BCM2708 has failed (notro)
-
 
 ### clock
-Role: BCM2708 clock implementation  
-BCM2708: [clock](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/clock.c)  
-BCM2835: [clk-bcm2835.c](http://lxr.free-electrons.com/source/drivers/clk/clk-bcm2835.c)
+~~Role: BCM2708 clock implementation~~  
+~~BCM2708: [clock](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/clock.c)~~  
+~~BCM2835: [clk-bcm2835.c](http://lxr.free-electrons.com/source/drivers/clk/clk-bcm2835.c)~~
 
-Move BCM2708 to the Common Clock Framework: [PR #630](https://github.com/raspberrypi/linux/pull/630)  
+BCM2708 is now using the Common Clock Framework: [PR #630](https://github.com/raspberrypi/linux/pull/630)  
 
 
 ### bcm2708_dma
@@ -81,8 +79,6 @@ Role: SPI master driver
 BCM2708: [spi-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/spi/spi-bcm2708.c)  
 BCM2835: [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c)  
 
-Adding DT support to spi-bcm2708 is trivial.
-
 spi-bcm2708 has 9-bit support implemented with the LoSSI mode. spi-bcm2835 doesn't have this. LoSSI mode isn't a general purpose 9-bit SPI, because some values triggers an automatic read by the controller. It is used with MIPI DBI type C interface compatible LCD controllers.
 
 
@@ -90,8 +86,6 @@ spi-bcm2708 has 9-bit support implemented with the LoSSI mode. spi-bcm2835 doesn
 Role: I2C bus driver  
 BCM2708: [i2c-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/i2c/busses/i2c-bcm2708.c)  
 BCM2835: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/i2c-bcm2835.c)  
-
-Adding DT support to i2c-bcm2708 is trivial.
 
 
 ### bcm2708-dmaengine
@@ -125,10 +119,6 @@ Role: GPIO driver
 BCM2708: [bcm2708_gpio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/bcm2708_gpio.c)  
 BCM2835: [pinctrl-bcm2835](http://lxr.free-electrons.com/source/drivers/pinctrl/pinctrl-bcm2835.c)  
 
-pinctrl-bcm2835 is also an interrupt controller driver for GPIO.
-
-It's not possible to use this driver with BCM2708, because GPIO interrupts are handled by armctrl (notro)
-
 
 ### bcm2708_fb
 Role: Framebuffer driver  
@@ -146,26 +136,18 @@ BCM2708: [bcm2708_wdog](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/dri
 )  
 BCM2835: [bcm2835_wdt](http://lxr.free-electrons.com/source/drivers/watchdog/bcm2835_wdt.c)
 
-Adding DT support is trivial.
-
-Preference is to use the upstream driver (P33M)
-
 
 ### bcm2708-rng  
 Role: Random Number Generator driver  
 BCM2708: [bcm2708-rng](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/char/hw_random/bcm2708-rng.c)  
 BCM2835: [bcm2835-rng](http://lxr.free-electrons.com/source/drivers/char/hw_random/bcm2835-rng.c)
 
-Adding DT support is trivial.
-
-Preference is to use the upstream driver (P33M)
-
 
 ### bcm2835_hwmon
 Role: Hardware Monitoring  
 BCM2708: [bcm2835_hwmon](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/hwmon/bcm2835-hwmon.c)
 
-Adding DT support is trivial.
+~~Adding DT support is trivial.~~
 
 Dependency on an upstreamed mailbox interface (P33M).
 
@@ -175,7 +157,7 @@ BCM2708: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/
 BCM2835:  
 WIP: [bcm2835-thermal](https://github.com/hackerspace/rpi-linux/blob/lr-vchiq-new-mailbox/drivers/thermal/bcm2835-thermal.c)
 
-Adding DT support is trivial.
+~~Adding DT support is trivial.~~
 
 Dependency on an upstreamed mailbox interface (P33M).
 
@@ -184,7 +166,7 @@ Dependency on an upstreamed mailbox interface (P33M).
 Role: Audio  
 BCM2708: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/arm/bcm2835.c)  
 
-Adding DT support is trivial.
+~~Adding DT support is trivial.~~
 
 Dependency on an upstreamed mailbox interface (and vchiq) (P33M).
 
