@@ -10,9 +10,36 @@ Discussion: [Issue #627](https://github.com/raspberrypi/linux/issues/627)
 
 If you have knowledge in this area, please contribute. Consider using ~~strikethrough~~ instead of deleting things you regard as wrong/outdated.
 
-When patterns emerge, maybe we should start grouping the drivers.
 
-### VideoCore bootloader
+## Summary
+
+**DMA**  
+bcm2835-dma (no slave_sg support, work in progress)
+
+**Mailbox**  
+bcm2835-mbox (work in progress)  
+Waiting for the Mailbox API to be accepted (hopefully it enters in the 3.17 merge window).  
+
+**Drivers depending on DMA and/or Mailbox**  
+bcm2708_fb  
+mmc-bcm2835 (work in progress)  
+bcm2835_hwmon (this is not upstream)  
+bcm2835-thermal (work in progress)  
+bcm2835-cpufreq (work in progress)  
+vchiq (a DT hack exists)  
+sound/arm/bcm2835.c (a DT hack exists, depends on vchiq)  
+
+**Drivers already upstream**  
+irq-bcm2835 (no FIQ support)  
+pinctrl-bcm2835  
+spi-bcm2835  
+i2c-bcm2835  
+bcm2835_wdt  
+bcm2835-rng  
+bcm2835-i2s  
+
+
+## VideoCore bootloader
 Work is ongoing to get the bootloader to boot the vanilla kernel.
 
 Several features that would make life easier regarding runtime editing of the DTB are not yet implemented. Currently, VC4 bootloader cannot:
@@ -110,6 +137,11 @@ It seems slave_sg support is needed for MMC/FBDEV etc. (notro)
 
 Internally, we have expanded the upstream dmaengine driver to include slave_sg support. To be submitted to the kernel mailing lists. (P33M)
 
+### vchiq
+Role: Kernel to VideoCore communication interface  
+BCM2708: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-3.15.y/drivers/misc/vc04_services)  
+Hack: [vchiq](https://github.com/hackerspace/rpi-linux/commit/a3fc74f611cd7f82cf495b5ecab2aebfbd08e9ab)
+
 ### sdhci-bcm2708
 Role: MMC driver  
 BCM2708: [sdhci-bcm2708](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/drivers/mmc/host/sdhci-bcm2708.c)  
@@ -174,6 +206,7 @@ Dependency on an upstreamed mailbox interface (P33M).
 ### bcm2835_AUD[0-7]
 Role: Audio  
 BCM2708: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/sound/arm/bcm2835.c)  
+Hack: [bcm2835-audio](https://github.com/hackerspace/rpi-linux/commit/cf560fc88e6e4f8aeff4b67324eafa0ace6aed21)
 
 ~~Adding DT support is trivial.~~
 
