@@ -5,8 +5,8 @@ Moving to ARCH_BCM2835 can take some time, so this aims at giving Device Tree su
 
 ### Status
 
-Basic Device Tree support is added.  
-Devices that can be added: platform_device
+Core Device Tree support is added.  
+Devices that can be added: Platform, SPI and I2C
 
 #### Drivers
 
@@ -15,8 +15,8 @@ These drivers are needed to give full Device Tree support for the end user
 ARCH_BCM2708   | ARCH_BCM2835    | Status
 ---------------|-----------------|--------------------------
 bcm2708_gpio   | pinctrl-bcm2835 | pinctrl-bcm2708 is added
-spi-bcm2708    | spi-bcm2835     | Work in progress
-i2c-bcm2708    | i2c-bcm2835     | Work in progress
+spi-bcm2708    | spi-bcm2835     | OK
+i2c-bcm2708    | i2c-bcm2835     | OK
 
 
 #### Other drivers
@@ -69,3 +69,5 @@ disable_commandline_tags=2
 * [Migrate to the Common Clock Framework](https://github.com/raspberrypi/linux/pull/630)
 * [BCM2708: Add core Device Tree support](https://github.com/raspberrypi/linux/pull/634)
 * [pinctrl: add bcm2708 driver](https://github.com/raspberrypi/linux/pull/635)
+* [spi: bcm2708: add device tree support](https://github.com/raspberrypi/linux/pull/650)
+* [i2c: bcm2708: add device tree support](https://github.com/raspberrypi/linux/pull/651)
