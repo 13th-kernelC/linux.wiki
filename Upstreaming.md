@@ -98,7 +98,7 @@ BCM2708: [bcm2708_vcio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arc
 BCM2835:  
 WIP: [bcm2835-mbox](https://github.com/hackerspace/rpi-linux/commit/100392fca55d7e4256de592e3beb88f7549416c4)  
 This is waiting for the Mailbox API to be settled:
-* [[PATCHv9 0/4] Common Mailbox Framework](https://lkml.org/lkml/2014/7/22/613) (2014-07-23)
+* [[PATCHv9 0/4] Common Mailbox Framework](http://thread.gmane.org/gmane.linux.drivers.devicetree/83398) (2014-07-23)
 * [[PATCHv8 0/2] Common Mailbox Framework](https://lkml.org/lkml/2014/7/11/174) (2014-07-11)  
   ```
   None of these comments are show-stoppers, overall I'm very happy with the
