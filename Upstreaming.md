@@ -14,7 +14,7 @@ If you have knowledge in this area, please contribute. Consider using ~~striketh
 ## Summary
 
 **DMA**  
-bcm2835-dma (no slave_sg support, work in progress)
+bcm2835-dma (bcm2708-dmaengine OK)
 
 **Mailbox**  
 bcm2835-mbox (work in progress)  
@@ -22,7 +22,7 @@ Waiting for the Mailbox API to be accepted (didn't make it into 3.17, probably i
 
 **Drivers depending on DMA and/or Mailbox**  
 bcm2708_fb  
-mmc-bcm2835 (work in progress)  
+bcm2835-mmc (OK)  
 bcm2835_hwmon (this is not upstream)  
 bcm2835-thermal (work in progress)  
 bcm2835-cpufreq (work in progress)  
@@ -76,6 +76,7 @@ BCM2835: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-
 
 How does bcm2708_dma relate to bcm2708-dmaengine?
 - bcm2708_dma is an allocate-release driver to prevent trampling on Videocore channels. Becomes obsolete if the dma channels are passed in via the devicetree and parsed by bcm2835-dmaengine - a "status" property would mark which channels are reserved for VC4 use.
+
 
 ### bcm2708_power
 Role: Power driver  
@@ -131,6 +132,8 @@ It seems slave_sg support is needed for MMC/FBDEV etc. (notro)
 
 Internally, we have expanded the upstream dmaengine driver to include slave_sg support. To be submitted to the kernel mailing lists. (P33M)
 
+slave_sg support added to bcm2708-dmaengine: [dmaengine: expand functionality by supporting scatter/gather transfers](https://github.com/raspberrypi/linux/commit/9725bb96d583243c6d5a7a73b824ce7b7549b685)
+
 ### vchiq
 Role: Kernel to VideoCore communication interface  
 BCM2708: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-3.15.y/drivers/misc/vc04_services)  
@@ -148,6 +151,8 @@ sdhci-bcm2708 uses DMA.
 Upstream sdhci-bcm2835 is limited to PIO mode. There is no inherent support for using "platform DMA" to perform block transfers. To implement DMA mode in the upstream version, a mmc-layer driver needs to be created (several other platforms have this and use DMA in a similar fashion) mmc-bcm2835 work underway. Depends on slave_sg support in bcm2835-dmaengine.
 
 - Internally we have implemented an mmc-bcm2835 driver. This seems to be the preferred method of implementing drivers for hardware that have varying (read: broken) implementations of the SD specification. The driver is working well with performance substantially superior to PIO mode, though it hasn't had the 2 years of testing that the bcm2708 driver has. To be submitted to the kernel mailing lists. (P33M)
+
+bcm2835-mmc added: [MMC: added alternative MMC driver](https://github.com/raspberrypi/linux/commit/27e0c6dbf9224dc291bc1a486fb22ca72511c414)
 
 ### bcm2708_gpio
 Role: GPIO driver  
