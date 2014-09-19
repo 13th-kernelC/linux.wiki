@@ -18,7 +18,7 @@ bcm2835-dma (bcm2708-dmaengine OK)
 
 **Mailbox**  
 bcm2835-mbox (work in progress)  
-Waiting for the Mailbox API to be accepted (didn't make it into 3.17, probably in -next soon).  
+Waiting for the Mailbox API to be included (now in linux-next).  
 
 **Drivers depending on DMA and/or Mailbox**  
 bcm2708_fb  
@@ -98,9 +98,9 @@ Role: Mailbox driver
 BCM2708: [bcm2708_vcio](https://github.com/raspberrypi/linux/blob/rpi-3.15.y/arch/arm/mach-bcm2708/vcio.c)  
 BCM2835:  
 WIP: [bcm2835-mbox](https://github.com/hackerspace/rpi-linux/commit/100392fca55d7e4256de592e3beb88f7549416c4)  
-This is waiting for the Mailbox API to be settled:
+This is waiting for the Mailbox API to be included:
+* [[linux-next](http://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/tree/drivers/mailbox)] [mailbox: Introduce framework for mailbox](http://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/commit/?id=9fcfa91b4a00aa6de53135126f41c5619ccc4200) (2014-09-16)
 * [[PATCHv10 0/4] Common Mailbox Framework](https://lkml.org/lkml/2014/8/1/200) (2014-08-01)
-* [[PATCHv9 0/4] Common Mailbox Framework](http://thread.gmane.org/gmane.linux.drivers.devicetree/83398) (2014-07-23)
 
 
 ## Driver list
