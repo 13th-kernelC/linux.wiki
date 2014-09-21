@@ -14,29 +14,29 @@ If you have knowledge in this area, please contribute. Consider using ~~striketh
 ## Summary
 
 **DMA**  
-bcm2835-dma (bcm2708-dmaengine OK)
+[bcm2835-dma](#bcm2708_dma) (bcm2708-dmaengine OK)
 
 **Mailbox**  
-bcm2835-mbox (work in progress)  
+[bcm2835-mbox](#bcm2708_vcio) (work in progress)  
 Waiting for the Mailbox API to be included (now in linux-next).  
 
 **Drivers depending on DMA and/or Mailbox**  
-bcm2708_fb  
-bcm2835-mmc (OK)  
-bcm2835_hwmon (this is not upstream)  
-bcm2835-thermal (work in progress)  
+[bcm2708_fb](#bcm2708_fb)  
+[bcm2835-mmc](#sdhci-bcm2708) (OK)  
+[bcm2835_hwmon](#bcm2835_hwmon) (this is not upstream)  
+[bcm2835-thermal](#bcm2835_thermal) (work in progress)  
 bcm2835-cpufreq (work in progress)  
-vchiq (a DT hack exists)  
-sound/arm/bcm2835.c (a DT hack exists, depends on vchiq)  
+[vchiq](#vchiq) (a DT hack exists)  
+[sound/arm/bcm2835.c](#bcm2835_aud0-7) (a DT hack exists, depends on vchiq)  
 
 **Drivers already upstream**  
-irq-bcm2835 (no FIQ support)  
-pinctrl-bcm2835  
-spi-bcm2835  
-i2c-bcm2835  
-bcm2835_wdt  
-bcm2835-rng  
-bcm2835-i2s  
+[irq-bcm2835](#armctrl) (no FIQ support)  
+[pinctrl-bcm2835](#bcm2708_gpio)  
+[spi-bcm2835](#spi-bcm2708)  
+[i2c-bcm2835](#i2c-bcm2708)  
+[bcm2835_wdt](#bcm2708_wdog)  
+[bcm2835-rng](#bcm2708-rng)  
+[bcm2835-i2s](#bcm2708-i2s)  
 
 
 ## VideoCore bootloader
