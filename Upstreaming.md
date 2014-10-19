@@ -1,5 +1,15 @@
 This document details the effort to move to ARCH_BCM2835 and get drivers upstream.
 
+**ARCH_BCM2835**  
+Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
+Maintainer: Stephen Warren
+
+Lubomir Rintel is doing work on several drivers: https://github.com/hackerspace/rpi-linux/commits/lr-vchiq-new-mailbox
+
+Discussion: [Issue #627](https://github.com/raspberrypi/linux/issues/627)
+
+If you have knowledge in this area, please contribute. Consider using ~~strikethrough~~ instead of deleting things you regard as wrong/outdated.
+
 **Status Table**  
 
 |   Component   |     Status      |  Assigned To  |          Comments                              |           Meta Comments         |
@@ -25,17 +35,6 @@ This document details the effort to move to ARCH_BCM2835 and get drivers upstrea
 | Watchdog      | Upstreamed      |               | drivers/watchdog/bcm2835_wdt.c                 |                                 |
 | LEDs          | Pre-Upstreamed  |               | drivers/leds/leds-gpio.c                       |                                 |
 | Serial        | Pre-Upstreamed  |               | drivers/tty/serial/amba-pl011.c                |                                 |
-
-**ARCH_BCM2835**  
-Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
-Maintainer: Stephen Warren
-
-Lubomir Rintel is doing work on several drivers: https://github.com/hackerspace/rpi-linux/commits/lr-vchiq-new-mailbox
-
-Discussion: [Issue #627](https://github.com/raspberrypi/linux/issues/627)
-
-If you have knowledge in this area, please contribute. Consider using ~~strikethrough~~ instead of deleting things you regard as wrong/outdated.
-
 
 ## Summary
 
