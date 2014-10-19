@@ -15,7 +15,8 @@ If you have knowledge in this area, please contribute. Consider using ~~striketh
 |   Component   |     Status      |  Assigned To  |          Comments                              |           Meta Comments         |
 | ------------- | --------------- | ------------- | ---------------------------------------------- |-------------------------------- |
 | Audio         |                 |               | Depends on DMA and/or Mailbox - codec/digi/dac | Which one(s)                    |
-| Framebuffer   |                 |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
+| Framebuffer   | replace with DRM eventually |               | Depends on Mailbox                  |                     |
+| GPU (DRM)  | execution ready soon, modesetting will take longer | anholt | Depends on Mailbox until modesetting is ready                 |                     |
 | HWMON         |                 |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
 | VCHIQ         |                 |               | Depends on DMA and/or Mailbox and/or vchiq     | Which one(s)                    |
 | Power (?)     | More info req'd |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
@@ -53,6 +54,7 @@ Waiting for the Mailbox API to be included (now in linux-next).
 bcm2835-cpufreq (work in progress)  
 [vchiq](#vchiq) (a DT hack exists)  
 [sound/arm/bcm2835.c](#bcm2835_aud0-7) (a DT hack exists, depends on vchiq)  
+[drivers/gpu/drm/vc4](https://github.com/anholt/linux/tree/vc4) (rebase to upstream 2835+mailbox in progress) [status of userspace](http://dri.freedesktop.org/wiki/VC4/)
 
 **Drivers already upstream**  
 [irq-bcm2835](#armctrl) (no FIQ support)  
