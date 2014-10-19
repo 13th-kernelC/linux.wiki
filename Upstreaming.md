@@ -1,5 +1,7 @@
 This document details the effort to move to ARCH_BCM2835 and get drivers upstream.
 
+More information can be found at: http://elinux.org/RPi_Upstreaming
+
 **ARCH_BCM2835**  
 Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
 Maintainer: Stephen Warren
