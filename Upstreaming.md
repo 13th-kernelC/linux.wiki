@@ -1,5 +1,10 @@
 This document details the effort to move to ARCH_BCM2835 and get drivers upstream.
 
+**Status Table**
+|   Component  |     Status    |  Assigned To  |   Comments    |
+|------------- | ------------- | ------------- | ------------- |
+|   Test Comp  |   Upstreamed  |  This Person  |   Comments    |
+
 **ARCH_BCM2835**  
 Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
 Maintainer: Stephen Warren
