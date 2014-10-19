@@ -20,9 +20,9 @@ If you have knowledge in this area, please contribute. Consider using ~~striketh
 | HWMON         |                 |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
 | VCHIQ         |                 |               | Depends on DMA and/or Mailbox and/or vchiq     | Which one(s)                    |
 | Power (?)     | More info req'd |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
-| CPUFreq       | WIP             |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
-| Mailbox       | WIP             |               | Depends on Mailbox API                         | bcm2708_vcio                    |
-| Thermal       | WIP             |               | Depends on DMA and/or Mailbox                  | Which one(s)                    |
+| CPUFreq       | WIP             |[lkundrak](https://github.com/lkundrak)| Depends on DMA and/or Mailbox                  | Which one(s)                    |
+| Mailbox       | WIP             |[lkundrak](https://github.com/lkundrak)| Depends on Mailbox API                         | bcm2708_vcio                    |
+| Thermal       | WIP             |[lkundrak](https://github.com/lkundrak)| Depends on DMA and/or Mailbox                  | Which one(s)                    |
 | MMC           | Semi-Upstreamed |               | drivers/mmc/host/sdhci-bcm2835.c               | Which one(s)                    |
 | Clock Source  | Upstreamed      |               | drivers/clocksource/bcm2835_timer.c            |                                 |
 | Common Clk    | Upstreamed      |               | drivers/clk/clk-bcm2835.c                      |                                 |
