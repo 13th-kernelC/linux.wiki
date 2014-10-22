@@ -1,6 +1,6 @@
 This document details the effort to move to ARCH_BCM2835 and get drivers upstream.
 
-More information can be found at: http://elinux.org/RPi_Upstreaming
+Project status has moved to: http://elinux.org/RPi_Upstreaming
 
 **ARCH_BCM2835**  
 Mailing list: http://lists.infradead.org/mailman/listinfo/linux-rpi-kernel  
@@ -8,7 +8,7 @@ Maintainer: Stephen Warren
 
 Lubomir Rintel is doing work on several drivers: https://github.com/hackerspace/rpi-linux/commits/lr-vchiq-new-mailbox
 
-Discussion: [Issue #627](https://github.com/raspberrypi/linux/issues/627)
+~~Discussion: [Issue #627](https://github.com/raspberrypi/linux/issues/627)~~
 
 If you have knowledge in this area, please contribute. Consider using ~~strikethrough~~ instead of deleting things you regard as wrong/outdated.
 
