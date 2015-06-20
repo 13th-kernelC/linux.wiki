@@ -39,7 +39,7 @@ Even with this driver, the legacy API is still needed, because bcm2708_fb and vc
 
 
 ### Thermal
-Donwstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/thermal/bcm2835-thermal.c)
+Downstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/thermal/bcm2835-thermal.c)
 
 Depends on the legacy mailbox API (property), can use the firmware driver API. The thermal driver will be sent upstream when the firmware driver lands in linux-next.
 
@@ -59,7 +59,7 @@ Depends on the legacy mailbox API (property).
 
 
 ### Power Domain
-Donwstream: [bcm2708-power](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/soc/bcm2835/bcm2708-power.c)
+Downstream: [bcm2708-power](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/soc/bcm2835/bcm2708-power.c)
 
 All power domains except USB is turned on by the firmware. bcm2708-power turns on USB power. It uses it's own mailbox channel, but could also have used the property channnel.
 
@@ -76,7 +76,7 @@ bcm2835-mmc has increased throughput.
 
 ### Framebuffer
 Mainline: [simplefb](http://lxr.free-electrons.com/source/drivers/video/fbdev/simplefb.c)  
-Donwstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/video/fbdev/bcm2708_fb.c)
+Downstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/video/fbdev/bcm2708_fb.c)
 
 Depends on the legacy DMA API for DMA memcpy and the legacy mailbox API.
 
@@ -88,7 +88,7 @@ Kernel to VideoCore communication interface.
 
 
 ### Onboard audio
-Donwstream: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/sound/arm/bcm2835.c)
+Downstream: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/sound/arm/bcm2835.c)
 
 Depends on vchiq.
 
