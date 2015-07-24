@@ -28,43 +28,32 @@ bcm2708-dmaengine has to be used for 2 reasons:
 
 
 ### [Mailbox](https://www.kernel.org/doc/Documentation/mailbox.txt)
-linux-next: [bcm2835-mailbox](https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/tree/drivers/mailbox/bcm2835-mailbox.c)  
-Downstream: [bcm2708-vcio](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/mailbox/bcm2708-vcio.c)
+Mainline: [bcm2835-mailbox](https://github.com/torvalds/linux/blob/master/drivers/mailbox/bcm2835-mailbox.c)  
 
-bcm2708-vcio is used because several drivers depends on it's legacy API: bcm2835_thermal, bcm2835-cpufreq, rpi-ft5406, bcm2708-power, bcm2708_fb and vchiq.
+### Firmware
+Patch: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html)
 
-Eric Anholt has a made a firmware driver that provides an API for the mailbox property channel: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html).
+Provides an API to access the mailbox property channel.
 
-Even with this driver, the legacy API is still needed, because bcm2708_fb and vchiq use their own mailbox channels, not the property channel.
+This driver has a downstream patch to turn on USB power.
 
 
 ### Thermal
 Downstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/thermal/bcm2835-thermal.c)
 
-Depends on the legacy mailbox API (property), can use the firmware driver API. The thermal driver will be sent upstream when the firmware driver lands in linux-next.
+Depends on the firmware API.
 
 
 ### CPU Frequency
 Downstream: [bcm2835-cpufreq](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/cpufreq/bcm2835-cpufreq.c)
 
-Depends on the legacy mailbox API (property).
-
-[[PATCH v3 1/7] dt/bindings: Add binding for the Raspberry Pi clock provider](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001871.html) adds an 'arm' clock. This is the clock that the cpufreq driver uses. This cpufreq driver will be sent upstream when the clock driver is in.
+Depends on the firmware API.
 
 
 ### Touchscreen driver for pi LCD display
 Downstream: [rpi-ft5406](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/input/touchscreen/rpi-ft5406.c)
 
-Depends on the legacy mailbox API (property).
-
-
-### Power Domain
-Downstream: [bcm2708-power](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/soc/bcm2835/bcm2708-power.c)
-
-All power domains except USB is turned on by the firmware. bcm2708-power turns on USB power. It uses it's own mailbox channel, but could also have used the property channnel.
-
-Eric Anholt had power domain functionality in his first firmware driver patch: [[PATCH 2/3] ARM: bcm2835: Add the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-April/001638.html)
-This was pulled out becuause the PD susbsystem could not handle deferred probing. The USB driver is probed before the firmware driver and without deferred probing the USB driver loads without power turned on.
+Depends on the firmware API.
 
 
 ### MMC
@@ -78,13 +67,14 @@ bcm2835-mmc has increased throughput.
 Mainline: [simplefb](http://lxr.free-electrons.com/source/drivers/video/fbdev/simplefb.c)  
 Downstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/video/fbdev/bcm2708_fb.c)
 
-Depends on the legacy DMA API for DMA memcpy and the legacy mailbox API.
+Depends on the firmware API.
 
 
 ### VCHIQ
 Downstream: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-4.0.y/drivers/misc/vc04_services)
 
-Kernel to VideoCore communication interface.
+Kernel to VideoCore communication interface.  
+Depends on the firmware API.
 
 
 ### Onboard audio
