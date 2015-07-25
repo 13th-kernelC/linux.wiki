@@ -31,7 +31,8 @@ bcm2708-dmaengine has to be used for 2 reasons:
 Mainline: [bcm2835-mailbox](https://github.com/torvalds/linux/blob/master/drivers/mailbox/bcm2835-mailbox.c)  
 
 ### Firmware
-Patch: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html)
+Acked patch: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html)  
+Downstream: [raspberrypi-firmware](https://github.com/raspberrypi/linux/blob/rpi-4.1.y/drivers/firmware/raspberrypi.c)
 
 Provides an API to access the mailbox property channel.
 
