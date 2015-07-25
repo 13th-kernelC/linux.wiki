@@ -5,7 +5,7 @@ The official Raspberry Pi kernels support dual booting with Device Tree and with
 So a switch to ARCH_BCM2835 necessitates dropping ATAGS support (no roadmap is known).
 
 [raspberrypi/linux:rpi-4.0.y](https://github.com/raspberrypi/linux/tree/rpi-4.0.y) currently works with all drivers on ARCH_BCM2835 except dwc_otg and lirc_rpi.  
-Further work to close in on mainline will happen in the [rpi-4.1.y branch](https://github.com/raspberrypi/linux/tree/rpi-4.1.y).
+Further work to close in on mainline will happen in the [rpi-4.1.y branch](https://github.com/raspberrypi/linux/tree/rpi-4.1.y) (dwc_otg fixed).
 
 Another status page: http://elinux.org/RPi_Upstreaming
 
@@ -88,7 +88,6 @@ Mainline: [dwc2](http://lxr.free-electrons.com/source/drivers/usb/dwc2/)
 Downstream: [dwc_otg](https://github.com/raspberrypi/linux/tree/rpi-4.0.y/drivers/usb/host/dwc_otg)
 
 The downstream driver uses FIQ resulting in increased performance.  
-ARCH_BCM2835 currently does not support FIQ. However there's a patch trying to rectify that: [[PATCH] irqchip: bcm2835: Add FIQ support](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001910.html)
 
 
 ### GPIO LIRC
