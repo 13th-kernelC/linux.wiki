@@ -1,26 +1,25 @@
 Recently there has been a focused effort to lay the ground work for a future switch from ARCH_BCM2708 to ARCH_BCM2835.
 This document has been updated to reflect the current status of using ARCH_BCM2835 downstream.
 
-The official Raspberry Pi kernels support dual booting with Device Tree and with ATAGS. The bootloader inspects the kernel image for a trailing tag to determine if it should boot with Device Tree ([mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/scripts/mkknlimg)). This can be overridden in [/boot/config.txt](https://www.raspberrypi.org/documentation/configuration/config-txt.md).  
+The official Raspberry Pi kernels support dual booting with Device Tree and with ATAGS. The bootloader inspects the kernel image for a trailing tag to determine if it should boot with Device Tree (mkknlimg). This can be overridden in [/boot/config.txt](https://www.raspberrypi.org/documentation/configuration/config-txt.md).  
 So a switch to ARCH_BCM2835 necessitates dropping ATAGS support (no roadmap is known).
 
-[raspberrypi/linux:rpi-4.0.y](https://github.com/raspberrypi/linux/tree/rpi-4.0.y) currently works with all drivers on ARCH_BCM2835 except dwc_otg and lirc_rpi.  
-Further work to close in on mainline will happen in the [rpi-4.1.y branch](https://github.com/raspberrypi/linux/tree/rpi-4.1.y) (dwc_otg fixed).
+From 4.2 ARCH_BCM2835 should be functionally equivalent to ARCH_BCM2708.  
 
 Another status page: http://elinux.org/RPi_Upstreaming
 
 ### VideoCore bootloader
-The boot loader can now boot ARCH_BCM2835 directly. The kernel has to be tagged with the [mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/scripts/mkknlimg) utility.
+The boot loader can now boot ARCH_BCM2835 directly. The kernel has to be tagged with the [mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/scripts/mkknlimg) utility.
 
 
 ### Default config
 
-[bcm2835_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/arch/arm/configs/bcm2835_defconfig) has been changed to match the options in [bcmrpi_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/arch/arm/configs/bcmrpi_defconfig).
+[bcm2835_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/configs/bcm2835_defconfig) has been changed to match the options in [bcmrpi_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/configs/bcmrpi_defconfig).
 
 
 ### [DMA Engine](https://www.kernel.org/doc/Documentation/dmaengine.txt)
 Mainline: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)  
-Downstream: [bcm2708_dma](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/dma/bcm2708-dmaengine.c)
+Downstream: [bcm2708_dma](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/dma/bcm2708-dmaengine.c)
 
 bcm2708-dmaengine has to be used for 2 reasons:
 - bcm2708_fb needs the legacy DMA API for DMA memcpy.
@@ -32,7 +31,7 @@ Mainline: [bcm2835-mailbox](https://github.com/torvalds/linux/blob/master/driver
 
 ### Firmware
 Acked patch: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html)  
-Downstream: [raspberrypi-firmware](https://github.com/raspberrypi/linux/blob/rpi-4.1.y/drivers/firmware/raspberrypi.c)
+Downstream: [raspberrypi-firmware](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/firmware/raspberrypi.c)
 
 Provides an API to access the mailbox property channel.
 
@@ -40,67 +39,65 @@ This driver has a downstream patch to turn on USB power.
 
 
 ### Thermal
-Downstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/thermal/bcm2835-thermal.c)
+Downstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/thermal/bcm2835-thermal.c)
 
 Depends on the firmware API.
 
 
 ### CPU Frequency
-Downstream: [bcm2835-cpufreq](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/cpufreq/bcm2835-cpufreq.c)
+Downstream: [bcm2835-cpufreq](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/cpufreq/bcm2835-cpufreq.c)
 
 Depends on the firmware API.
 
 
 ### Touchscreen driver for pi LCD display
-Downstream: [rpi-ft5406](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/input/touchscreen/rpi-ft5406.c)
+Downstream: [rpi-ft5406](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/input/touchscreen/rpi-ft5406.c)
 
 Depends on the firmware API.
 
 
 ### MMC
 Mainline: [sdhci-bcm2835](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-bcm2835.c)  
-Downstream: [bcm2835-mmc](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/mmc/host/bcm2835-mmc.c)
+Downstream: [bcm2835-mmc](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/mmc/host/bcm2835-mmc.c)
 
 bcm2835-mmc has increased throughput.
 
 
 ### Framebuffer
 Mainline: [simplefb](http://lxr.free-electrons.com/source/drivers/video/fbdev/simplefb.c)  
-Downstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/video/fbdev/bcm2708_fb.c)
+Downstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/video/fbdev/bcm2708_fb.c)
 
 Depends on the firmware API.
 
 
 ### VCHIQ
-Downstream: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-4.0.y/drivers/misc/vc04_services)
+Downstream: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/misc/vc04_services)
 
 Kernel to VideoCore communication interface.  
 Depends on the firmware API.
 
 
 ### Onboard audio
-Downstream: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/sound/arm/bcm2835.c)
+Downstream: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/sound/arm/bcm2835.c)
 
 Depends on vchiq.
 
 
 ### USB controller
 Mainline: [dwc2](http://lxr.free-electrons.com/source/drivers/usb/dwc2/)  
-Downstream: [dwc_otg](https://github.com/raspberrypi/linux/tree/rpi-4.0.y/drivers/usb/host/dwc_otg)
+Downstream: [dwc_otg](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/usb/host/dwc_otg)
 
 The downstream driver uses FIQ resulting in increased performance.  
 
 
 ### GPIO LIRC
-Downstream: [lirc_rpi](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/staging/media/lirc/lirc_rpi.c)
+Downstream: [lirc_rpi](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/staging/media/lirc/lirc_rpi.c)
 
 Homebrew GPIO Port Receiver/Transmitter for the RaspberryPi
 
-Does not work with ARCH_BCM2835 because it depends on some ARCH_BCM270x code.
-
 
 ### Videocore Memory
-Downstream: [vc-mem](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/char/broadcom/vc_mem.c)
+Downstream: [vc-mem](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/char/broadcom/vc_mem.c)
 
 Helper for videocore memory access and total size allocation.
 
@@ -112,13 +109,13 @@ $ sudo vcdbg log msg 2>&1 | grep Loading
 
 
 ### Videocore CMA
-Downstream: [vc_cma](https://github.com/raspberrypi/linux/blob/rpi-4.0.y/drivers/char/broadcom/vc_cma/vc_cma.c)
+Downstream: [vc_cma](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/char/broadcom/vc_cma/vc_cma.c)
 
 Helper for videocore CMA access.
 
 
 ### VMCS Shared Memory
-Downstream: [vc-sm](https://github.com/raspberrypi/linux/tree/rpi-4.0.y/drivers/char/broadcom/vc_sm)
+Downstream: [vc-sm](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/char/broadcom/vc_sm)
 
 Support for the VC shared memory on the Broadcom reference design. Uses the VCHIQ stack.
 
@@ -162,4 +159,4 @@ Mainline: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/
 ### I2S
 Mainline: [bcm2835-i2s](http://lxr.free-electrons.com/source/sound/soc/bcm/bcm2835-i2s.c)
 
-Various downstream audio cards: https://github.com/raspberrypi/linux/tree/rpi-4.0.y/sound/soc/bcm
+Various downstream audio cards: https://github.com/raspberrypi/linux/tree/rpi-4.2.y/sound/soc/bcm
